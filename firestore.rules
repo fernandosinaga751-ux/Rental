@@ -1,0 +1,30 @@
+// firestore.rules
+// Deploy: firebase deploy --only firestore:rules
+// ATAU copy-paste langsung di Firebase Console > Firestore > Rules
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ✅ Siapapun bisa baca cars, settings, articles (website publik)
+    match /cars/{id} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    match /articles/{id} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Blokir akses ke koleksi lain
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
